@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77", "Cython>=3.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unreason"
+version = "0.1.0"
+description = "Play songs made with Propellerhead Reason 3 or earlier, using your own Reason 3 CDs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "imageio-ffmpeg",   # brings an ffmpeg program with it, for MP3 files
+    "mido",             # writes MIDI files
+    "mutagen",          # writes the tag of an MP3 file
+    "pycryptodome",     # the Blowfish cipher of the encrypted files
+    "tqdm",             # the progress bar while a song plays
+]
+
+[project.optional-dependencies]
+dev = ["mypy", "pytest", "ruff"]
+
+[project.scripts]
+unreason = "unreason.cli:main"
+
+[tool.setuptools]
+include-package-data = false   # the Cython files are only for building
+packages = [
+    "unreason",
+    "unreason.native",
+    "unreason.render",
+    "unreason.render.effects",
+    "unreason.render.instruments",
+]
+
+[tool.setuptools.package-data]
+unreason = ["*.json"]
+"unreason.render.instruments" = ["*.json"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4", "SIM", "UP"]
+ignore = ["B905"]       # zip() of lists that are known to match
+
+[tool.mypy]
+files = ["unreason", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["imageio_ffmpeg", "mido", "tqdm"]
+ignore_missing_imports = true   # they have no type information

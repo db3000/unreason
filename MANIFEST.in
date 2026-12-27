@@ -1,0 +1,2 @@
+include unreason/native/*.pxd unreason/native/*.pyx
+recursive-include tests *.py *.rns *.mp3
